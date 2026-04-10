@@ -26,8 +26,8 @@ export default defineConfig(({ mode }) => {
       host: '0.0.0.0',
       // --- PHẦN THÊM VÀO ĐỂ SỬA LỖI HOST ---
       allowedHosts: [
-        'admin.tinz.vn',
-        'adminn.tinz.vn'
+        'admin.10education.vn',
+        'adminn.10education.vn'
       ],
       // --- KẾT THÚC PHẦN THÊM VÀO ---
     },

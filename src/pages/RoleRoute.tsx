@@ -17,9 +17,9 @@ export default function RoleRoute({ allowedRoles }: RoleRouteProps) {
     return <Navigate to="/dang-nhap" replace />
   }
 
-  // Nếu là USER thì đá về tinz.vn luôn
+  // Nếu là USER thì đá về 10education.vn luôn
   if (profile.role === 'USER') {
-    window.location.href = 'https://tinz.vn'
+    window.location.href = 'https://10education.vn'
     return null
   }
 
@@ -30,3 +30,4 @@ export default function RoleRoute({ allowedRoles }: RoleRouteProps) {
 
   return <Outlet />
 }
+

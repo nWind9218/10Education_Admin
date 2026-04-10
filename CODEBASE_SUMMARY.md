@@ -1,10 +1,10 @@
-# TinZ Admin Codebase Summary
+# 10Education Admin Codebase Summary
 
 ## 1. Tổng quan dự án
 
-- Tên dự án: `tinz-admin`
+- Tên dự án: `10education-admin`
 - Stack chính: `React 19`, `TypeScript`, `Vite`, `React Router`, `TanStack Query`, `Axios`, `React Hook Form`, `Zod`, `Tailwind CSS`, `Radix UI`, `Sonner`
-- Mục đích: trang quản trị cho hệ thống TinZ, quản lý lớp khai giảng, ca thi, thanh toán, tài khoản người dùng và hồ sơ cá nhân.
+- Mục đích: trang quản trị cho hệ thống 10Education, quản lý lớp khai giảng, ca thi, thanh toán, tài khoản người dùng và hồ sơ cá nhân.
 
 ## 2. Entry flow
 
@@ -58,7 +58,7 @@
   - Nếu `ACCOUNTANT` vào `/` thì redirect sang `/thanh-toan`.
 - [`src/pages/RoleRoute.tsx`](./src/pages/RoleRoute.tsx)
   - Kiểm tra role cho từng nhóm route.
-  - Nếu role là `USER` thì chuyển hướng sang `https://tinz.vn`.
+  - Nếu role là `USER` thì chuyển hướng sang `https://10education.vn`.
 
 ## 5. Directory map
 
@@ -66,7 +66,7 @@
 .
 |- public/
 |  |- auth/
-|  |- favicon.ico
+|  |- logo1.png
 |  |- logo*.png
 |- src/
 |  |- api/
@@ -500,3 +500,4 @@ Các `queryKey` chính:
 ---
 
 Tài liệu này được tổng hợp từ codebase hiện tại trong repo để phục vụ đọc hiểu nhanh kiến trúc, chức năng, thư mục và các lời gọi API/service.
+
