@@ -1,23 +1,38 @@
 import instance from '@/api/instance'
-import { authRef } from '@/api/authRef'
 
-const baseURL = `/auth`
+const baseURL = 'auth'
 
-export const loginGoogleService = async (payload: { accessToken: string }) => {
-  const response = await instance.post(`${baseURL}/login/google`, payload)
-  const { accessToken } = response.data
-  if (accessToken) {
-    authRef.setToken(accessToken) // set ref
+/**
+ * Get current session - Used to check if user is logged in
+ * @returns session with user info and token if available
+ */
+export const getSession = async () => {
+  try {
+    const response = await instance.get(`${baseURL}/get-session`)
+    return response.data
+  } catch (error) {
+    return null
   }
-  return response
 }
 
-export const loginFacebookService = async (body: object) => {
-  const response = await instance.post(`${baseURL}/facebook-login`, body)
-  return response
+/**
+ * Sign in with Google SSO (Better Auth)
+ * Returns redirect URL to Google OAuth provider
+ * @param callbackURL - Optional URL to redirect after successful auth
+ */
+export const signInGoogle = async (callbackURL?: string) => {
+  const response = await instance.post(`${baseURL}/sign-in/social`, {
+    provider: 'google',
+    callbackURL: callbackURL || window.location.origin,
+  })
+  return response.data
 }
 
-export const forgetPasswordService = async (body: object) => {
-  const response = await instance.post(`${baseURL}/forgot-password`, body)
-  return response
+/**
+ * Sign out / Logout (Better Auth)
+ * Clears session cookie server-side
+ */
+export const signOut = async () => {
+  const response = await instance.post(`${baseURL}/sign-out`)
+  return response.data
 }

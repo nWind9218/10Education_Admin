@@ -4,12 +4,12 @@ import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '../u
 import { sidebarLinks } from './SidebarTabs'
 import SidebarItem from './SidebarItem'
 import { useLocation, useNavigate } from 'react-router'
-import instance from '@/api/instance'
 import { toast } from 'sonner'
 import { useQueryClient } from '@tanstack/react-query'
 import { AxiosError } from 'axios'
 import LogoColor from '../Common/Logo/LogoColor'
 import { useProfile } from '@/hooks/useProfile'
+import { signOut } from '@/services/auth.service'
 
 export default function MobileSidebar() {
   const location = useLocation()
@@ -19,7 +19,7 @@ export default function MobileSidebar() {
 
   const handleLogout = async () => {
     try {
-      await instance.post('/auth/logout')
+      await signOut()
       toast.success('Đăng xuất thành công')
       queryClient.clear()
       navigate('/dang-nhap')

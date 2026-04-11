@@ -8,8 +8,8 @@ import SidebarItem from './components/Sidebar/SidebarItem'
 import { sidebarLinks } from './components/Sidebar/SidebarTabs'
 import { Outlet, useLocation, useNavigate } from 'react-router'
 import { useProfile } from '@/hooks/useProfile'
-import instance from './api/instance'
 import { toast } from 'sonner'
+import { signOut } from '@/services/auth.service'
 import { SidebarFooter } from './components/ui/sidebar'
 import { PopupProvider } from './context/popup-context'
 import { SidebarProvider } from './components/ui/sidebar'
@@ -34,16 +34,11 @@ export default function DashboardLayout() {
     setIsLoading(true)
     setError(null)
     try {
-      const res = await instance.post('/auth/logout')
-      if (res.status === 200) {
-        toast.success('Đăng xuất thành công')
-        queryClient.removeQueries({ queryKey: ['profile'] })
-        queryClient.clear()
-        navigate('/dang-nhap')
-      } else {
-        toast.error('Đăng xuất thất bại')
-        setError(res.data?.message)
-      }
+      await signOut()
+      toast.success('Đăng xuất thành công')
+      queryClient.removeQueries({ queryKey: ['profile'] })
+      queryClient.clear()
+      navigate('/dang-nhap')
     } finally {
       setIsLoading(false)
     }

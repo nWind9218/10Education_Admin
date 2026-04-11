@@ -1,37 +1,28 @@
-import { CredentialResponse, GoogleLogin } from '@react-oauth/google'
+import { Button } from '@/components/ui/button'
 import { toast } from 'sonner'
 import { usePopup } from '@/context/popup-context'
-import { loginGoogleService } from '@/services/auth.service'
-import { useNavigate } from 'react-router'
+import { signInGoogle } from '@/services/auth.service'
 import { useState } from 'react'
 import { Loader2 } from 'lucide-react'
 import { AxiosError } from 'axios'
-import { useQueryClient } from '@tanstack/react-query'
+import GoogleIcon from '@/components/Icons/GoogleIcon'
 
 const OauthButtons = () => {
   const { show } = usePopup()
-  const navigate = useNavigate()
-  const queryClient = useQueryClient()
   const [loading, setLoading] = useState(false)
 
-  const handleGoogleLogin = async (credentialResponse: CredentialResponse) => {
+  const handleGoogleLogin = async () => {
     setLoading(true)
     try {
-      if (!credentialResponse.credential) {
+      const data = await signInGoogle(window.location.origin)
+
+      if (!data?.url) {
         toast.error('Đăng nhập thất bại')
-        setLoading(false)
         return
       }
 
-      await loginGoogleService({
-        accessToken: credentialResponse.credential,
-      })
-      queryClient.removeQueries({ queryKey: ['profile'] })
-      queryClient.clear()
-
-      toast.success('Đăng nhập thành công')
-      show('Đang đưa bạn về trang chủ…')
-      navigate('/')
+      show('Đang chuyển sang Google để đăng nhập...')
+      window.location.href = data.url
     } catch (error) {
       if (error instanceof AxiosError) {
         toast.error('Đăng nhập thất bại', {
@@ -49,22 +40,26 @@ const OauthButtons = () => {
 
   return (
     <div className="relative flex items-center justify-center">
-      <div className={loading ? 'pointer-events-none opacity-50' : ''}>
-        <GoogleLogin
-          onSuccess={(response: CredentialResponse) => {
-            handleGoogleLogin(response)
-          }}
-          onError={() => {
-            toast.error('Hủy đăng nhập')
-          }}
-        />
-      </div>
+      <Button
+        type="button"
+        onClick={handleGoogleLogin}
+        disabled={loading}
+        variant="outline"
+        className="h-12 w-full max-w-sm rounded-xl border-slate-300 bg-white text-slate-800 hover:bg-slate-50"
+      >
+        {loading ? (
+          <>
+            <Loader2 className="h-5 w-5 animate-spin" />
+            Đang chuyển hướng...
+          </>
+        ) : (
+          <>
+            <GoogleIcon className="h-5 w-5" />
+            Đăng nhập với Google
+          </>
+        )}
+      </Button>
 
-      {loading && (
-        <div className="absolute flex items-center justify-center">
-          <Loader2 className="h-6 w-6 animate-spin text-gray-600" />
-        </div>
-      )}
     </div>
   )
 }
