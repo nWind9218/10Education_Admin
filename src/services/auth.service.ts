@@ -4,7 +4,7 @@ const baseURL = 'auth'
 
 /**
  * Get current session - Used to check if user is logged in
- * @returns session with user info and token if available
+ * @returns session with user info (cookie-based, no token)
  */
 export const getSession = async () => {
   try {
